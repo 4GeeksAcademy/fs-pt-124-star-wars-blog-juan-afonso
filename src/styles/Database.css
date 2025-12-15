@@ -1,0 +1,14 @@
+.img-database {
+    width: auto;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid rgb(30, 211, 224);
+}
+
+.card {
+    border: 2px solid rgb(30, 211, 224);
+}
+
+.hover-btn:hover {
+    background-color: red;
+}
