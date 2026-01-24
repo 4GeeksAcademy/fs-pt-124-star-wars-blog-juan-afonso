@@ -84,30 +84,58 @@ export default function Single() {
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
         <div className="container-fluid">
           <a className="navbar-brand" href="#">Star Wars Database</a>
-          </div>
-          </nav>
-    <div className="container my-4 d-flex justify-content-center">
-      <img src={imageUrl} alt={character.properties.name} className="card-img-top me-3 img-database"
-             onError={(e) => { e.target.src = `${baseUrl}/big-placeholder.jpg`; }} />
-      <div className="card bg-black text-light">
-        
-        <div className="card-body">
-          <h2 className="card-title text-danger">{character.properties.name}</h2>
-          <p><strong>Height:</strong> <span className="text-warning">{character.properties.height}</span></p>
-          <p><strong>Mass:</strong> <span className="text-warning">{character.properties.mass}</span></p>
-          <p><strong>Hair Color:</strong> <span className="text-warning">{character.properties.hair_color}</span></p>
-          <p><strong>Skin Color:</strong> <span className="text-warning">{character.properties.skin_color}</span></p>
-          <p><strong>Eye Color:</strong> <span className="text-warning">{character.properties.eye_color}</span></p>
-          <p><strong>Birth Year:</strong> <span className="text-warning">{character.properties.birth_year}</span></p>
-          <p><strong>Home World:</strong> <span className="text-warning">{homeworldName || "Loading..."}</span></p>
-          <p><strong>Vehicles:</strong> <span className="text-warning">{vehicles.length > 0 ? vehicles.join(", ") : "None"}</span></p>
-
-          <p><strong>Starships:</strong> <span className="text-warning">{starships.length > 0 ? starships.join(", ") : "Loading..."}</span></p>
-          <p><strong>Films:</strong> <span className="text-warning">{films.length > 0 ? films.join(", ") : "Loading..."}</span></p>
-          <p><strong>Description:</strong> <span className="text-warning">{character.description}</span></p>
-          <Link to="/" className="btn btn-light mt-3 hover-btn"><FontAwesomeIcon icon={faAngleLeft} style={{color: "#FFD43B",}} /> Back</Link>
         </div>
+      </nav>
+      <div className="card m-3 bg-black text-light" >
+  <div className="row g-0">
+    <div className="col-md-4">
+      <img src={imageUrl} className="img-fluid rounded-start card-img-top me-3 img-database" alt={character.properties.name} onError={(e) => { e.target.src = `${baseUrl}/big-placeholder.jpg`; }}/>
+    </div>
+    <div className="col-md-8">
+      <div className="card-body">
+        <h5 className="card-title text-danger fs-1">{character.properties.name}</h5>
+        <p><span className="text-warning">{character.description}</span></p>
       </div>
-    </div></>
+    </div>
+  </div>
+</div>
+<div className="container text-center">
+  <div className="row align-items-start">
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Height</strong><br /> <span className="text-warning">{character.properties.height}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Mass</strong><br /> <span className="text-warning">{character.properties.mass}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Hair Color</strong><br /> <span className="text-warning">{character.properties.hair_color}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Skin Color</strong><br /> <span className="text-warning">{character.properties.skin_color}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Eye Color</strong><br /> <span className="text-warning">{character.properties.eye_color}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Birth Year</strong><br /> <span className="text-warning">{character.properties.birth_year}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Homeworld</strong><br /> <span className="text-warning">{homeworldName || "Loading..."}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Vehicles</strong><br /> <span className="text-warning">{vehicles.length > 0 ? vehicles.join(", ") : "None"}</span></p>
+    </div>
+    <div className="col">
+       <p className="border-end border-info p-1"><strong className="text-info">Starships</strong><br /> <span className="text-warning">{starships.length > 0 ? starships.join(", ") : "Loading..."}</span></p>
+    </div>
+    <div className="col">
+       <p className="border-end border-info p-1"><strong className="text-info">Films</strong><br /> <span className="text-warning">{films.length > 0 ? films.join(", ") : "Loading..."}</span></p>
+    </div>
+  </div>
+  <Link to="/" className="btn btn-light mt-3 hover-btn">
+              <FontAwesomeIcon icon={faAngleLeft} style={{ color: "#FFD43B" }} /> Back
+            </Link>
+</div>
+    </>
   );
 }

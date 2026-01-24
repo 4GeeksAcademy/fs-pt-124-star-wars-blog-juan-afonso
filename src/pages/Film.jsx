@@ -70,35 +70,59 @@ export default function Film() {
 
   return (
     <>
+
       <nav className="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
         <div className="container-fluid">
           <a className="navbar-brand" href="#">Star Wars Database</a>
         </div>
       </nav>
-      <div className="container my-4 d-flex justify-content-center">
-        <img src={imageUrl} alt={film.properties.title} className="card-img-top me-3 img-database"
-          onError={(e) => { e.target.src = `${baseUrl}/big-placeholder.jpg`; }} />
-        <div className="card bg-black text-light">
-          <div className="card-body">
-            <h2 className="card-title text-danger">{film.properties.title}</h2>
-            <p><strong>Episode:</strong> <span className="text-warning">{film.properties.episode_id}</span></p>
-            <p><strong>Director:</strong> <span className="text-warning">{film.properties.director}</span></p>
-            <p><strong>Producer:</strong> <span className="text-warning">{film.properties.producer}</span></p>
-            <p><strong>Release Date:</strong> <span className="text-warning">{film.properties.release_date}</span></p>
-            <p><strong>Characters:</strong> <span className="text-warning">{characters.length > 0 ? characters.join(", ") : "None"}</span></p>
-            <p><strong>Species:</strong> <span className="text-warning">{species.length > 0 ? species.join(", ") : "None"}</span></p>
-            <p><strong>Planets:</strong> <span className="text-warning">{planets.length > 0 ? planets.join(", ") : "None"}</span></p>
-            <p><strong>Starships:</strong> <span className="text-warning">{starships.length > 0 ? starships.join(", ") : "None"}</span></p>
-            <p><strong>Vehicles:</strong> <span className="text-warning">{vehicles.length > 0 ? vehicles.join(", ") : "None"}</span></p>
-            <p><strong>Opening Crawl:</strong></p>
-            <p className="text-warning">{film.properties.opening_crawl}</p>
-            <p><strong>Description:</strong> <span className="text-warning">{film.description}</span></p>
-            <Link to="/" className="btn btn-light mt-3 hover-btn">
+      <div className="card m-3 bg-black text-light" >
+  <div className="row g-0">
+    <div className="col-md-4">
+      <img src={imageUrl} className="img-fluid rounded-start card-img-top me-3 img-database" alt={film.properties.title} onError={(e) => { e.target.src = `${baseUrl}/big-placeholder.jpg`; }}/>
+    </div>
+    <div className="col-md-8">
+      <div className="card-body">
+        <h5 className="card-title text-danger fs-1">{film.properties.title}</h5>
+        <p><span className="text-warning">{film.properties.opening_crawl}</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+<div className="container text-center">
+  <div className="row align-items-start">
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Episode</strong><br /> <span className="text-warning">{film.properties.episode_id}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Director</strong><br /> <span className="text-warning">{film.properties.director}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Producer</strong><br /> <span className="text-warning">{film.properties.producer}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Release Date</strong><br /> <span className="text-warning">{film.properties.release_date}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Characters</strong><br /> <span className="text-warning">{characters.length > 0 ? characters.join(", ") : "None"}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Species</strong><br /> <span className="text-warning">{species.length > 0 ? species.join(", ") : "None"}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Planets</strong><br /> <span className="text-warning">{planets.length > 0 ? planets.join(", ") : "None"}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Starships</strong><br /> <span className="text-warning">{starships.length > 0 ? starships.join(", ") : "None"}</span></p>
+    </div>
+    <div className="col">
+       <p className="border-end border-info p-1"><strong className="text-info">Vehicles</strong><br /> <span className="text-warning">{vehicles.length > 0 ? vehicles.join(", ") : "None"}</span></p>
+    </div>
+  </div>
+  <Link to="/" className="btn btn-light mt-3 hover-btn">
               <FontAwesomeIcon icon={faAngleLeft} style={{ color: "#FFD43B" }} /> Back
             </Link>
-          </div>
-        </div>
-      </div>
+</div>
     </>
   );
 }

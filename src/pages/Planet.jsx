@@ -4,6 +4,7 @@ import "../styles/Database.css"
 import { faAngleLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
+
 export default function Planet() {
   const { uid } = useParams();
   const [planet, setPlanet] = useState(null);
@@ -27,25 +28,50 @@ export default function Planet() {
           <a className="navbar-brand" href="#">Star Wars Database</a>
         </div>
       </nav>
-      <div className="container my-4 d-flex justify-content-center">
-        <img src={imageUrl} alt={planet.properties.name} className="card-img-top me-3 img-database"
-          onError={(e) => { e.target.src = `${baseUrl}/big-placeholder.jpg`; }} />
-        <div className="card bg-black text-light">
-
-          <div className="card-body">
-            <h2 className="card-title text-danger">{planet.properties.name}</h2>
-            <p><strong>Climate:</strong> <span className="text-warning">{planet.properties.climate}</span></p>
-            <p><strong>Surface water:</strong> <span className="text-warning">{planet.properties.surface_water} </span></p>
-            <p><strong>Diameter:</strong> <span className="text-warning">{planet.properties.diameter}</span></p>
-            <p><strong>Gravity:</strong> <span className="text-warning">{planet.properties.gravity}</span></p>
-            <p><strong>Population:</strong> <span className="text-warning">{planet.properties.population}</span></p>
-            <p><strong>Terrain:</strong> <span className="text-warning">{planet.properties.terrain}</span></p>
-            <p><strong>Rotation Period:</strong> <span className="text-warning">{planet.properties.rotation_period}</span></p>
-            <p><strong>Orbital Period:</strong> <span className="text-warning">{planet.properties.orbital_period}</span></p>
-
-            <Link to="/" className="btn btn-light mt-3 hover-btn"><FontAwesomeIcon icon={faAngleLeft} style={{ color: "#FFD43B", }} /> Back</Link>
-          </div>
-        </div>
-      </div></>
+      <div className="card m-3 bg-black text-light" >
+  <div className="row g-0">
+    <div className="col-md-4">
+      <img src={imageUrl} className="img-fluid rounded-start card-img-top me-3 img-database" alt={planet.properties.name} onError={(e) => { e.target.src = `${baseUrl}/big-placeholder.jpg`; }}/>
+    </div>
+    <div className="col-md-8">
+      <div className="card-body">
+        <h5 className="card-title text-danger fs-1">{planet.properties.name}</h5>
+        {/* <p><span className="text-warning">{film.properties.opening_crawl}</span></p> */}
+      </div>
+    </div>
+  </div>
+</div>
+<div className="container text-center">
+  <div className="row align-items-start">
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Climate</strong><br /> <span className="text-warning">{planet.properties.climate}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Surface Water</strong><br /> <span className="text-warning">{planet.properties.surface_water}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Diameter</strong><br /> <span className="text-warning">{planet.properties.diameter}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Gravity</strong><br /> <span className="text-warning">{planet.properties.gravity}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Population</strong><br /> <span className="text-warning">{planet.properties.population}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Terrain</strong><br /> <span className="text-warning">{planet.properties.terrain}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Rotation Period</strong><br /> <span className="text-warning">{planet.properties.rotation_period}</span></p>
+    </div>
+    <div className="col">
+      <p className="border-end border-info p-1"><strong className="text-info">Orbital Period</strong><br /> <span className="text-warning">{planet.properties.orbital_period}</span></p>
+    </div>
+  </div>
+  <Link to="/" className="btn btn-light mt-3 hover-btn">
+              <FontAwesomeIcon icon={faAngleLeft} style={{ color: "#FFD43B" }} /> Back
+            </Link>
+</div>
+      </>
   );
 }
